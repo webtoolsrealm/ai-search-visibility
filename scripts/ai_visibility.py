@@ -26,7 +26,7 @@ import urllib.request
 import urllib.robotparser
 from html.parser import HTMLParser
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 TIMEOUT = 15
 TOOL_UA = "Mozilla/5.0 (compatible; AI-Visibility-Checker/%s; +https://webtoolsrealm.com)" % VERSION
 BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -280,13 +280,34 @@ def detect_cdn(headers):
     s = header(headers, "server").lower()
     if "cloudflare" in s or header(headers, "cf-ray"):
         return "Cloudflare"
+    if s.startswith("hcdn") or header(headers, "x-hcdn-request-id") or header(headers, "x-hcdn-cache-status"):
+        return "Hostinger CDN"
     if header(headers, "x-sucuri-id"):
         return "Sucuri"
     if "akamai" in s:
         return "Akamai"
     if header(headers, "x-vercel-id"):
         return "Vercel"
+    if header(headers, "x-amz-cf-id"):
+        return "Amazon CloudFront"
+    if "litespeed" in s:
+        return "LiteSpeed"
     return ""
+
+
+# Crawlers that firewalls and CDNs commonly verify by IP address (reverse DNS).
+# A spoofed user agent for these is often blocked on purpose, while the real crawler gets through.
+IP_VERIFIED = ("Googlebot", "Bingbot", "Applebot")
+
+
+def spoof_protection_likely(live):
+    """True when only IP-verified crawlers were refused and every other bot and the browser got through."""
+    b = live.get("_browser", {}).get("status")
+    if not b or b >= 400:
+        return False
+    refused = [t for t, v in live.items() if t != "_browser" and not (v["status"] and v["status"] < 400)]
+    others_ok = [t for t, v in live.items() if t not in ("_browser",) + IP_VERIFIED and v["status"] and v["status"] < 400]
+    return bool(refused) and all(t in IP_VERIFIED for t in refused) and bool(others_ok)
 
 
 # ---------------------------------------------------------------- scoring
@@ -322,10 +343,26 @@ def score(report):
     browser_status = live["_browser"]["status"]
     tested = [b for b in BOTS if b["ua"]]
     ok_live = 0
+    spoof = spoof_protection_likely(live)
+    report["spoof_protection_likely"] = spoof
+    if spoof:
+        refused = [t for t in IP_VERIFIED if t in live and not (live[t]["status"] and live[t]["status"] < 400)]
+        add_issue("Medium", "%s got HTTP %s from this test, while every AI bot and a normal browser got through. "
+                  "This usually means your %s blocks fake crawlers: it checks that requests named %s really come from "
+                  "%s addresses. The real crawlers are probably fine."
+                  % (", ".join(refused), live[refused[0]]["status"] or live[refused[0]]["error"],
+                     report["cdn"] or "firewall/CDN", " / ".join(refused),
+                     " / ".join({"Googlebot": "Google", "Bingbot": "Microsoft", "Applebot": "Apple"}[t] for t in refused)),
+                  "Confirm instead of changing settings: Google Search Console > URL Inspection > Test live URL, and "
+                  "Bing Webmaster Tools > URL Inspection > Live URL. If both pass, nothing needs fixing."
+                  + (" On Cloudflare, also check Security > Settings > AI crawler controls (Training must not be 'Block'): "
+                     "https://webtoolsrealm.com/blog/cloudflare-blocking-googlebot-403" if report["cdn"] == "Cloudflare" else ""))
     for b in tested:
         st = live[b["token"]]["status"]
         if st and st < 400:
             ok_live += 1
+        elif spoof and b["token"] in IP_VERIFIED:
+            ok_live += 1  # counted as unverified, not as a block
         elif browser_status and browser_status < 400:
             sev = "Critical" if b["token"] in ("Googlebot", "Bingbot") else "High"
             extra = ""
@@ -373,7 +410,7 @@ def score(report):
                   "Make /robots.txt return 200 (or 404 if you have none).")
 
     # Cloudflare advice
-    if report["cdn"] == "Cloudflare":
+    if report["cdn"] == "Cloudflare" and not spoof:
         gb = live.get("Googlebot", {}).get("status")
         if gb and gb >= 400:
             add_issue("Critical", "Site is on Cloudflare and Googlebot is blocked. Since Sept 15, 2026, Training set to 'Block' also blocks Googlebot.",
@@ -383,7 +420,7 @@ def score(report):
     main = ("Googlebot", "Bingbot")
     if any(not bots[t]["allowed"] for t in main):
         pts = min(pts, 39)
-    if any((live.get(t, {}).get("status") or 999) >= 400 for t in main) and browser_status and browser_status < 400:
+    if not spoof and any((live.get(t, {}).get("status") or 999) >= 400 for t in main) and browser_status and browser_status < 400:
         pts = min(pts, 49)
 
     if not browser_status or browser_status >= 400:
@@ -448,7 +485,10 @@ def to_markdown(r):
         if b["ua"]:
             lv = r["live"][b["token"]]
             st = lv["status"] or lv["error"]
-            live_cell = "%s %s" % (icon(lv["status"] and lv["status"] < 400), st)
+            if r.get("spoof_protection_likely") and b["token"] in IP_VERIFIED and not (lv["status"] and lv["status"] < 400):
+                live_cell = "⚠️ %s (likely spoof protection, verify)" % st
+            else:
+                live_cell = "%s %s" % (icon(lv["status"] and lv["status"] < 400), st)
         else:
             live_cell = "robots.txt only"
         L.append("| %s | %s | %s | %s | %s |" % (b["token"], b["owner"], kinds[b["kind"]], robots_cell, live_cell))
