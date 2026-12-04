@@ -1,0 +1,37 @@
+name: "AI Search Visibility Check"
+description: "Fail the build if Googlebot, Bingbot, ChatGPT, Claude or Perplexity can't reach your site (robots.txt, firewall, noindex, sitemap)."
+author: "Web Tools Realm"
+branding:
+  icon: "search"
+  color: "purple"
+inputs:
+  url:
+    description: "URL to check, e.g. https://example.com"
+    required: true
+  fail-under:
+    description: "Fail the job if the score is below this number (0-100)"
+    required: false
+    default: "70"
+outputs:
+  score:
+    description: "Visibility score (0-100)"
+    value: ${{ steps.check.outputs.score }}
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - id: check
+      shell: bash
+      run: |
+        python3 "${{ github.action_path }}/scripts/ai_visibility.py" "${{ inputs.url }}" > report.md || true
+        python3 "${{ github.action_path }}/scripts/ai_visibility.py" "${{ inputs.url }}" --format json > report.json || true
+        cat report.md >> "$GITHUB_STEP_SUMMARY"
+        SCORE=$(python3 -c "import json;print(json.load(open('report.json'))['score'])")
+        echo "score=$SCORE" >> "$GITHUB_OUTPUT"
+        echo "AI search visibility score: $SCORE"
+        if [ "$SCORE" -lt "${{ inputs.fail-under }}" ]; then
+          echo "::error::Score $SCORE is below ${{ inputs.fail-under }}"
+          exit 1
+        fi
