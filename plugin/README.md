@@ -21,7 +21,7 @@ Or add the marketplace first, then install:
 /plugin install ai-search-visibility@webtoolsrealm-ai-search
 ```
 
-In the Claude desktop app: Plugins > Add > Add marketplace > `webtoolsrealm/ai-search-visibility`, then add **Ai search visibility**.
+In the Claude desktop app: Plugins > Add > Add marketplace > `webtoolsrealm/ai-search-visibility`, then add **AI Search Visibility Checker**.
 
 ## Commands
 
@@ -47,7 +47,16 @@ Training bots are reported but not scored. Blocking GPTBot or Google-Extended is
 
 ## How it works
 
-The plugin is a set of instructions. Claude runs read-only `curl` requests to the site you choose and asks before each one. No scripts are installed, no API key is needed, and nothing is sent to Web Tools Realm. It never changes anything on your server.
+The plugin is a set of instructions. Claude makes read-only web requests to the site you choose and asks before each one. No scripts are installed, no API key is needed, and nothing is sent to Web Tools Realm. It never changes anything on your server.
+
+## Promotion notice
+
+This plugin is made by Web Tools Realm, and its results include our own links:
+
+- The `/ai-search-visibility:audit` report ends with one line linking to Web Tools Realm's free website tools (https://webtoolsrealm.com).
+- When a site on Cloudflare has Googlebot or Bingbot blocked, the audit and `/ai-search-visibility:cloudflare` link to our guide on fixing it (https://webtoolsrealm.com/blog/cloudflare-blocking-googlebot-403).
+
+These are our own free pages. There are no affiliate links, no tracking, and nothing is added to your website or files.
 
 ## Good to know
 
