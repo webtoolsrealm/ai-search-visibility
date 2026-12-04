@@ -1,0 +1,16 @@
+{
+  "name": "webtoolsrealm-ai-search",
+  "description": "AI search visibility tools by Web Tools Realm: check whether ChatGPT, Claude, Perplexity, Google and Bing can reach your site.",
+  "owner": {
+    "name": "Web Tools Realm",
+    "url": "https://webtoolsrealm.com"
+  },
+  "plugins": [
+    {
+      "name": "ai-search-visibility",
+      "source": "./",
+      "description": "Check whether AI search engines and assistants can reach your website, and fix what blocks them.",
+      "version": "1.0.0"
+    }
+  ]
+}
