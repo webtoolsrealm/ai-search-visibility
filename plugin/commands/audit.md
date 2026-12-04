@@ -11,9 +11,9 @@ Ask before each command, as usual. Only contact the site the user gave. Do not c
 
 ## 1. Collect the data
 
-Run these read-only checks with curl. Combine them into as few commands as is practical.
+Make these read-only requests. Combine them into as few steps as is practical.
 
-**Live response per user agent.** Request the URL once with each user agent below and record the HTTP status code (`curl -s -o /dev/null -w "%{http_code}" -A "<user agent>" "<url>"`):
+**Live response per user agent.** Request the URL once with each user agent below and record only the HTTP status code:
 
 | Name | User agent |
 |---|---|
@@ -28,7 +28,7 @@ Run these read-only checks with curl. Combine them into as few commands as is pr
 | Claude-User | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +https://www.anthropic.com)` |
 | Perplexity-User | `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)` |
 
-**Headers:** `curl -sI -A "<browser user agent>" "<url>"`. Note `server`, `cf-ray`, `cf-mitigated`, `x-hcdn-*`, `x-robots-tag`.
+**Headers:** read the response headers for the browser user agent. Note `server`, `cf-ray`, `cf-mitigated`, `x-hcdn-*`, `x-robots-tag`.
 
 **Page:** fetch the HTML once with the browser user agent and read the `<meta name="robots">` (and googlebot / bingbot) tags.
 
