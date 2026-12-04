@@ -7,7 +7,7 @@ Create a recommended robots.txt for: $ARGUMENTS
 
 ## Steps
 
-1. Fetch the current file (`curl -s <site>/robots.txt`). Keep every existing rule that protects private areas (admin, login, cart, account, internal search, staging paths) and every Sitemap line.
+1. Read the site's current robots.txt. Keep every existing rule that protects private areas (admin, login, cart, account, internal search, staging paths) and every Sitemap line.
 2. If the user did not say `allow-training` or `block-training`, ask one question: "Do you want AI companies to use your content to train their models? (Your site stays in search and AI answers either way.)"
 3. Write the new file:
 
