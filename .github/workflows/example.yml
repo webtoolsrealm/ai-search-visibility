@@ -1,0 +1,17 @@
+# Example: copy this file to .github/workflows/ in YOUR website's repo.
+# Runs every Monday and on demand.
+name: AI search visibility
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: webtoolsrealm/ai-search-visibility@v1
+        with:
+          url: https://webtoolsrealm.com
+          fail-under: 70
