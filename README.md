@@ -6,7 +6,7 @@ More people now ask an AI instead of searching. If your robots.txt, firewall or 
 
 This free tool checks it in one command and tells you exactly what to fix.
 
-- 🔍 **Claude Code plugin** with 4 slash commands and an auditor agent
+- 🔍 **Claude plugin** with 4 slash commands and an auditor agent (in [`plugin/`](plugin))
 - 🐍 **Python CLI**, standard library only, no install
 - ⚙️ **GitHub Action** that fails the build if Google or AI crawlers get blocked
 
@@ -51,8 +51,7 @@ Full sample: [examples/sample-report.md](examples/sample-report.md)
 ## 1. Use it in Claude Code
 
 ```
-/plugin marketplace add webtoolsrealm/ai-search-visibility
-/plugin install ai-search-visibility@webtoolsrealm-ai-search
+/plugin install ai-search-visibility --marketplace webtoolsrealm/ai-search-visibility
 ```
 
 | Command | What it does |
@@ -64,15 +63,13 @@ Full sample: [examples/sample-report.md](examples/sample-report.md)
 
 For many URLs, ask Claude to use the **ai-visibility-auditor** agent.
 
-Claude asks before running each command, and nothing is changed on your server.
+The plugin uses no scripts: Claude runs read-only curl requests and asks before each one. Nothing is changed on your server.
 
 ## 2. Use it from the terminal
 
-Python 3.8+. No packages to install.
+Python 3.8+, standard library only. Download [`scripts/ai_visibility.py`](scripts/ai_visibility.py) from this repo (or clone it), read it, then run:
 
 ```bash
-curl -O https://raw.githubusercontent.com/webtoolsrealm/ai-search-visibility/main/scripts/ai_visibility.py
-
 python3 ai_visibility.py https://yoursite.com
 python3 ai_visibility.py https://yoursite.com --format json
 python3 ai_visibility.py https://yoursite.com --fail-under 70      # exit 1 below 70
