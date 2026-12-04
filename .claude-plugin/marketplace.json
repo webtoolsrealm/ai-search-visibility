@@ -10,7 +10,7 @@
       "name": "ai-search-visibility",
       "source": "./plugin",
       "description": "Check whether AI search engines and assistants can reach your website, and fix what blocks them.",
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ]
 }
