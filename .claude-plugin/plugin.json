@@ -1,6 +1,6 @@
 {
   "name": "ai-search-visibility",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check whether ChatGPT, Claude, Perplexity, Google AI and Bing can reach your website: robots.txt rules per AI bot, live firewall/CDN blocks, noindex/noai directives, sitemap and llms.txt. Generates fixes, a recommended robots.txt and an llms.txt.",
   "author": {
     "name": "Web Tools Realm",
