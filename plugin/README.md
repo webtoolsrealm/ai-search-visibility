@@ -27,9 +27,9 @@ In the Claude desktop app: Plugins > Add > Add marketplace > `webtoolsrealm/ai-s
 
 | Command | What it does |
 |---|---|
-| `/ai-search-visibility:audit https://yoursite.com` | Checks 17 bots and gives a score out of 100 with a plain-English fix list |
-| `/ai-search-visibility:robots https://yoursite.com` | Writes a robots.txt that keeps you in AI search, with your choice on AI training |
-| `/ai-search-visibility:llms-txt https://yoursite.com` | Writes an llms.txt from your sitemap |
+| `/ai-search-visibility: audit https://yoursite.com` | Checks 17 bots and gives a score out of 100 with a plain-English fix list |
+| `/ai-search-visibility: robots https://yoursite.com` | Writes a robots.txt that keeps you in AI search, with your choice on AI training |
+| `/ai-search-visibility: llms-txt https://yoursite.com` | Writes an llms.txt from your sitemap |
 | `/ai-search-visibility:cloudflare https://yoursite.com` | Walks you through Cloudflare settings that block crawlers |
 
 For many URLs, ask Claude to use the **ai-visibility-auditor** agent.
@@ -53,7 +53,7 @@ The plugin is a set of instructions. Claude makes read-only web requests to the 
 
 This plugin is made by Web Tools Realm, and its results include our own links:
 
-- The `/ai-search-visibility:audit` report ends with one line linking to Web Tools Realm's free website tools (https://webtoolsrealm.com).
+- The `/ai-search-visibility: audit` report ends with one line linking to Web Tools Realm's free website tools (https://webtoolsrealm.com).
 - When a site on Cloudflare has Googlebot or Bingbot blocked, the audit and `/ai-search-visibility:cloudflare` link to our guide on fixing it (https://webtoolsrealm.com/blog/cloudflare-blocking-googlebot-403).
 
 These are our own free pages. There are no affiliate links, no tracking, and nothing is added to your website or files.
