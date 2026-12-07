@@ -1,5 +1,5 @@
 name: "AI Search Visibility Check"
-description: "Fail the build if Googlebot, Bingbot, ChatGPT, Claude or Perplexity can't reach your site (robots.txt, firewall, noindex, sitemap)."
+description: "Check if Google, Bing, ChatGPT, Claude and Perplexity can reach your site: robots.txt, firewall blocks, noindex, llms.txt."
 author: "Web Tools Realm"
 branding:
   icon: "search"
