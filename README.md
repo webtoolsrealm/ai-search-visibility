@@ -1,5 +1,7 @@
 # AI Search Visibility Checker
 
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-AI%20Search%20Visibility%20Check-blue?logo=github)](https://github.com/marketplace/actions/ai-search-visibility-check)
+
 **Can ChatGPT, Claude, Perplexity and Google's AI actually read your website?**
 
 More people now ask an AI instead of searching. If your robots.txt, firewall or CDN blocks the bots behind those answers, your site never shows up, and nothing in your analytics tells you why.
